@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_SolarMoltenSaltTower.label>Générateur Dyson à fusion à sel fondu</SMST_SolarMoltenSaltTower.label>
+  <SMST_SolarMoltenSaltTower.description>Générateur Dyson à fusion à sel fondu (centrale solaire à sel fondu)
+
+Le réacteur à fusion à sel fondu modèle 114.514 du groupe industriel Skalitz Heinrich emploie un moteur thermique à combustion externe avancé : les neutrons énergétiques de la fusion deutérium–tritium contrôlée sont couplés à une boucle de sel fondu supercritique, assistée par le champ d'héliostats. Il est entièrement refroidi à sec, n'a besoin d'aucune eau et peut être déployé au cœur du désert. Avec une source chaude à 1000 K et une source froide à 250 K, le rendement de Carnot théorique est η_C = 1 − T_L/T_H = 75,0 % ; le rendement cyclique mesuré atteint 71,6 %, flirtant avec la limite de Carnot. Le groupe industriel Skalitz Heinrich autorise par la présente les colons de RimWorld à le construire et à l'utiliser.
+
+La différence de température T (K) part de 0 K (froid) et ignore la température ambiante ; S ∈ [0,1] est le rendement solaire instantané et t est en jours :
+dT/dt = k_h · S · (T_res − T) − k_c · T
+avec k_h = 3,0 j⁻¹, k_c = 0,5 j⁻¹, T_res = 1200 K et T plafonné à 1000 K.</SMST_SolarMoltenSaltTower.description>
+</LanguageData>

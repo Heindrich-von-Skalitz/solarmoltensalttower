@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_PowerTemperature>Текущая мощность: {0} кВт · Текущая разность температур: {1} K</SMST_PowerTemperature>
+  <SMST_ThermalGraphButton>Термический график</SMST_ThermalGraphButton>
+  <SMST_ThermalGraphButtonDesc>Показать текущую мощность и температуру машины за последние 10 дней.</SMST_ThermalGraphButtonDesc>
+  <SMST_ThermalGraphTitle>Тепловой накопитель</SMST_ThermalGraphTitle>
+  <SMST_ThermalGraphCurrent>Текущая мощность: {0} кВт   Текущая разность температур: {1} K   Разность при полной мощности: {2} K (выработка выше 250 K)</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphLegendPower>Мощность</SMST_ThermalGraphLegendPower>
+  <SMST_ThermalGraphLegendTemperature>Разность температур</SMST_ThermalGraphLegendTemperature>
+  <SMST_ThermalGraphWindow>Окно: последние 10 дней · один замер каждые 1000 игровых тиков</SMST_ThermalGraphWindow>
+  <SMST_ThermalGraphNoData>Тепловых замеров пока нет. Замеры делаются каждые 1000 игровых тиков.</SMST_ThermalGraphNoData>
+  <SMST_ThermalGraphTenDays>10 дней назад</SMST_ThermalGraphTenDays>
+  <SMST_ThermalGraphNow>Сейчас</SMST_ThermalGraphNow>
+  <SMST_BackpackDetonate>Подорвать ранец «Камнесжигатель»</SMST_BackpackDetonate>
+  <SMST_BackpackDetonateDesc>Немедленно детонирует 100 антивещественных боеголовок в одной точке. Также срабатывает автоматически при смерти носителя.</SMST_BackpackDetonateDesc>
+</LanguageData>

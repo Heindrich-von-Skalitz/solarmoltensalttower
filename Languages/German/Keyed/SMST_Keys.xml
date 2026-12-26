@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_PowerTemperature>Aktuelle Leistung: {0} kW · Aktuelle Temperaturdifferenz: {1} K</SMST_PowerTemperature>
+  <SMST_ThermalGraphButton>Thermische Kurve</SMST_ThermalGraphButton>
+  <SMST_ThermalGraphButtonDesc>Aktuelle Leistung und Maschinentemperatur der letzten 10 Tage anzeigen.</SMST_ThermalGraphButtonDesc>
+  <SMST_ThermalGraphTitle>Thermischer Speicher</SMST_ThermalGraphTitle>
+  <SMST_ThermalGraphCurrent>Aktuelle Leistung: {0} kW   Aktuelle Temperaturdifferenz: {1} K   Temperaturdifferenz bei voller Leistung: {2} K (erzeugt oberhalb von 250 K)</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphLegendPower>Leistung</SMST_ThermalGraphLegendPower>
+  <SMST_ThermalGraphLegendTemperature>Temperaturdifferenz</SMST_ThermalGraphLegendTemperature>
+  <SMST_ThermalGraphWindow>Fenster: letzte 10 Tage · eine Probe pro 1000 Spielticks</SMST_ThermalGraphWindow>
+  <SMST_ThermalGraphNoData>Noch keine thermischen Proben. Es wird alle 1000 Spielticks eine Probe genommen.</SMST_ThermalGraphNoData>
+  <SMST_ThermalGraphTenDays>Vor 10 Tagen</SMST_ThermalGraphTenDays>
+  <SMST_ThermalGraphNow>Jetzt</SMST_ThermalGraphNow>
+  <SMST_BackpackDetonate>Steinbrenner-Rucksack zünden</SMST_BackpackDetonate>
+  <SMST_BackpackDetonateDesc>Bringt sofort 100 Antimaterie-Sprengköpfe am selben Punkt zur Detonation. Zündet auch automatisch beim Tod des Trägers.</SMST_BackpackDetonateDesc>
+</LanguageData>

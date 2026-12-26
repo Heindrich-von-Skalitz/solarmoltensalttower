@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- one research point: the Skalitz Heinrich Industrial Group's complimentary gift -->
+  <ResearchProjectDef>
+    <defName>SMST_StoneburnerBackpack</defName>
+    <label>stoneburner backpack</label>
+    <description>The Skalitz Heinrich Industrial Group's complimentary one-point research grant. Unlocks the Stoneburner backpack blueprint.</description>
+    <baseCost>1</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+</Defs>

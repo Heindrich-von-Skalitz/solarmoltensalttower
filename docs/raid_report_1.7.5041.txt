@@ -1,0 +1,1 @@
+RAID tried=True faction=机械主巢 center=(38, 0, 0) points=102.9526

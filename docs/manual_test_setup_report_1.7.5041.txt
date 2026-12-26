@@ -1,0 +1,55 @@
+RimWorld 1.7.5041 rev1065
+TICKS	30
+LANG	ChineseSimplified (简体中文)
+MODLIST	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,eruth.solarmoltensalttower,eruth.smstlivetest
+PASS	Character Editor is active
+PASS	Harmony is active
+PASS	DBH package present in active mods	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,eruth.solarmoltensalttower,eruth.smstlivetest
+PASS	research project exists: SolarPanels	太阳能板
+PASS	research completed at start: SolarPanels	太阳能板
+PASS	research project exists: DeepWells	深水井
+PASS	research completed at start: DeepWells	深水井
+PASS	research project exists: LargeWaterPumps	工业规模化
+PASS	research completed at start: LargeWaterPumps	工业规模化
+PASS	exactly 10 free colonists on the map	started=3 now=10
+PASS	all 10 colonists have Construction 20 and the skill enabled	Youko=20,Pan=20,Bishop=20,Diver=20,Diedrich=20,Mal=20,Rae=20,Nordgren=20,Axel=20,Makoto=20
+PASS	at least 5000 steel spawned	6170
+PASS	at least 500 components spawned	530
+PASS	at least 100 packaged survival meals spawned	157
+PASS	SMST tower ThingDef exists	SMST_SolarMoltenSaltTower
+PASS	active language uses the new short name	熔盐核聚变戴森发电堆
+PASS	in-game description contains new lore/model	熔盐核聚变戴森发电堆（熔盐太阳能电站）
+
+斯卡里茨海因里希工业集团的 114.514 型熔盐核聚变发电堆，采用先进外燃热机：将受控氘氚聚变的高能中子热耦合至超临
+PASS	in-game description no longer contains the removed formula paragraph
+PASS	no CompPowerBattery: grid storage is 0
+PASS	no water-reserve component on tower
+PASS	no DBH pipe comp on tower
+PASS	CompPowerPlantSolarTower registered
+PASS	CompSMSTVisuals registered
+PASS	tower def has no ConfigErrors
+PASS	cost remains Steel 2500 + Components 250
+PASS	no stone cost or material category	<null>
+PASS	all 64 thermal-state textures exist and load	found=64
+PASS	thermal state count is 64
+PASS	RK4 ODE parameters: k_h=3/day, k_c=0.5/day, T_res=1200 K, 4 substeps per tick
+PASS	RK4 binary lookup loads and returns expected deltas	0K,100%=0.05999825 500K,0%=-0.004166649
+PASS	temperature difference spans 0..1000 K
+PASS	numpy lookup: 0 W at 250 K, then linearly to 1 MW at 1000 K	250=0 251=1333 1000=1000000
+PASS	thermal history: sample every 1000 ticks, 10-day window
+PASS	no water or DBH component remains on tower def
+PASS	new research node exists	石焚器背包
+PASS	Stoneburner backpack research costs 1 point	baseCost=1
+PASS	new research follows NobleApparel
+PASS	new research is directly below NobleApparel	1,5.6
+PASS	new research localized label	石焚器背包
+PASS	Stoneburner backpack ThingDef exists	石焚器背包
+PASS	backpack localized label	石焚器背包
+PASS	backpack description carries the Super Earth lore
+PASS	backpack is wearable apparel	apparel set
+PASS	backpack detonation comp registered
+PASS	backpack def has no ConfigErrors
+INFO	map=250x250
+INFO	game stays open for manual testing; this helper does not close it
+INFO	mechanoid edge raid scheduled 1200 ticks after setup (opening raid restored)
+SUMMARY pass=45 fail=0

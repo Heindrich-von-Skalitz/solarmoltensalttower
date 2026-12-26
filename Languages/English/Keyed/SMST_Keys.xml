@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_PowerTemperature>Current power: {0} kW · Current temperature difference: {1} K</SMST_PowerTemperature>
+  <SMST_ThermalGraphButton>Thermal graph</SMST_ThermalGraphButton>
+  <SMST_ThermalGraphButtonDesc>View current power and machine temperature difference over the last 10 days.</SMST_ThermalGraphButtonDesc>
+  <SMST_ThermalGraphTitle>Thermodynamic heat store</SMST_ThermalGraphTitle>
+  <SMST_ThermalGraphCurrent>Current power: {0} kW   Current temperature difference: {1} K   Full-power temperature difference: {2} K (generates above 250 K)</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphLegendPower>Power</SMST_ThermalGraphLegendPower>
+  <SMST_ThermalGraphLegendTemperature>Temperature difference</SMST_ThermalGraphLegendTemperature>
+  <SMST_ThermalGraphWindow>Window: last 10 days · one sample per 1000 game ticks</SMST_ThermalGraphWindow>
+  <SMST_ThermalGraphNoData>No thermal samples recorded yet. Samples are taken every 1000 game ticks.</SMST_ThermalGraphNoData>
+  <SMST_ThermalGraphTenDays>10 days ago</SMST_ThermalGraphTenDays>
+  <SMST_ThermalGraphNow>Now</SMST_ThermalGraphNow>
+</LanguageData>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>SMST_SolarMoltenSaltTower</defName>
+    <label>Molten-Salt Fusion Dyson Power Stack</label>
+    <description>Molten-Salt Fusion Dyson Power Stack (Molten-Salt Solar Power Plant)
+
+The Skalitz Heinrich Industrial Group's Model 114.514 molten-salt nuclear fusion power reactor employs an advanced external-combustion heat engine: energetic neutrons from controlled deuterium–tritium fusion couple into a supercritical molten-salt loop, assisted by the heliostat array. It is fully dry-cooled, needs no water, and can be deployed even in the heart of a desert. With a 1000 K hot end and a 250 K cold end, the theoretical Carnot efficiency is η_C = 1 − T_L/T_H = 75.0%; the measured cycle efficiency reaches 71.6%, pressing against the Carnot limit. The Skalitz Heinrich Industrial Group hereby authorizes RimWorld colonists to construct and operate it.
+
+Temperature difference T (K) starts at 0 K (cold) and ignores ambient temperature; S ∈ [0,1] is instantaneous solar efficiency and t is in days:
+dT/dt = k_h · S · (T_res − T) − k_c · T
+with k_h = 3.0 day⁻¹, k_c = 0.5 day⁻¹, T_res = 1200 K and T capped at 1000 K.</description>
+    <thingClass>SMST.Building_SolarMoltenSaltTower</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>SMST/Things/Building/SolarMoltenSaltTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(13,13)</drawSize>
+      <damageData>
+        <rect>(0.35,0.35,12.3,12.3)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>SMST/UI/SolarMoltenSaltTower_Icon</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(13,13)</size>
+    <statBases>
+      <MaxHitPoints>1800</MaxHitPoints>
+      <WorkToBuild>36000</WorkToBuild>
+      <Mass>1600</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>-25</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <costList>
+      <Steel>2500</Steel>
+      <ComponentIndustrial>250</ComponentIndustrial>
+    </costList>
+    <comps>
+      <!-- Main power comp. Output is governed by the thermodynamic heat store
+           (in CompPowerPlantSolarTower). There is no water requirement or DBH linkage.
+           There is no CompPowerBattery: grid electricity storage is 0. -->
+      <li Class="CompProperties_Power">
+        <compClass>SMST.CompPowerPlantSolarTower</compClass>
+        <basePowerConsumption>-1000000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <empChancePerTick>0.03</empChancePerTick>
+        <affectedDamageDefs>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <!-- 64 thermodynamic-storage overlays; tower top and hot tank share one state. -->
+      <li>
+        <compClass>SMST.CompSMSTVisuals</compClass>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Power</designationCategory>
+    <uiOrder>2115</uiOrder>
+    <researchPrerequisites>
+      <li>SolarPanels</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+</Defs>

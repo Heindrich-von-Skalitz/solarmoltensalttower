@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_SolarMoltenSaltTower.label>熔鹽核聚變戴森發電堆</SMST_SolarMoltenSaltTower.label>
+  <SMST_SolarMoltenSaltTower.description>熔鹽核聚變戴森發電堆（熔鹽太陽能電站）
+
+斯卡里茨海因里希工業集團的 114.514 型熔鹽核聚變發電堆，採用先進外燃熱機：將受控氘氚聚變的高能中子熱耦合至超臨界熔鹽回路，並以定日鏡陣列作為輔助熱源。全乾式設計，無需冷卻水，在沙漠腹地亦可穩定部署。熱端 1000 K、冷端 250 K 時，理論卡諾效率 η_C = 1 − T_L/T_H = 75.0%；本機實測循環熱效率達 71.6%，逼近卡諾循環極限，熱力學第二定律也只能望洋興嘆。斯卡里茨海因里希工業集團特此授權環世界殖民者建造、使用本機。
+
+溫差 T 從 0 K（冷態）起算，忽略環境溫度；S ∈ [0,1] 為即時日照效率，t 以天為單位：
+dT/dt = k_h · S · (T_res − T) − k_c · T
+k_h = 3.0 d⁻¹，k_c = 0.5 d⁻¹，T_res = 1200 K，T 上限 1000 K。</SMST_SolarMoltenSaltTower.description>
+</LanguageData>

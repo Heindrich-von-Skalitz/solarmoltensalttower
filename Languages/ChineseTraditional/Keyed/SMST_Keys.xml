@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SMST_PowerTemperature>當前功率：{0} kW · 當前溫差：{1} K</SMST_PowerTemperature>
+  <SMST_ThermalGraphButton>熱力學曲線</SMST_ThermalGraphButton>
+  <SMST_ThermalGraphButtonDesc>查看最近 10 天的當前功率與機器溫度曲線。</SMST_ThermalGraphButtonDesc>
+  <SMST_ThermalGraphTitle>熱力學儲能</SMST_ThermalGraphTitle>
+  <SMST_ThermalGraphCurrent>當前功率：{0} kW　當前溫差：{1} K　滿功率溫差：{2} K（超過 250 K 開始發電）</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphLegendPower>功率</SMST_ThermalGraphLegendPower>
+  <SMST_ThermalGraphLegendTemperature>溫差</SMST_ThermalGraphLegendTemperature>
+  <SMST_ThermalGraphWindow>窗口：最近 10 天 · 每 1000 遊戲刻記錄一次</SMST_ThermalGraphWindow>
+  <SMST_ThermalGraphNoData>尚無熱力學記錄。每 1000 遊戲刻記錄一次。</SMST_ThermalGraphNoData>
+  <SMST_ThermalGraphTenDays>10 天前</SMST_ThermalGraphTenDays>
+  <SMST_ThermalGraphNow>現在</SMST_ThermalGraphNow>
+  <SMST_BackpackDetonate>引爆石焚器背包</SMST_BackpackDetonate>
+  <SMST_BackpackDetonateDesc>立即在同一地點引爆 100 枚反粒子彈頭。穿戴者死亡時也會自動引爆。</SMST_BackpackDetonateDesc>
+</LanguageData>

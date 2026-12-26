@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- R-2124 "Constitution": uses exactly the vanilla bolt-action rifle recipe
+       resources (60 Steel + 3 ComponentIndustrial, WorkToMake 12000,
+       Crafting 5, Gunsmithing, TableMachining).
+       Accuracy = vanilla bolt-action x10; range = 36.9 x10 = 369;
+       projectile damage = vanilla 18 x10 = 180.
+       Fire cycle: 0.5 s warm-up + 0.5 s cooldown = 1.0 s = 60 shots per minute. -->
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>SMST_R2124Constitution</defName>
+    <label>R-2124 "Constitution"</label>
+    <description>Freedom. Liberty. Democracy. The R-2124 "Constitution" is the modern rebirth of Super Earth's standard-issue democratic rifle — the steel embodiment of the Managed Democracy Act. Every pull of the trigger is a solemn vote for liberty; every 180-damage standard-issue round is a peace treaty delivered to tyranny. Ten times the accuracy, ten times the range, ten times the damage of the old rifle: this is not power creep, it is Super Earth's solemn promise to every citizen. 60 shots per minute — not fast, but enough to help anyone who opposes democracy re-read the Constitution. Now, citizen, take it up and carry peace, liberty, and Managed Democracy to every corner of the galaxy. For Super Earth!</description>
+    <graphicData>
+      <!-- Same artwork as the vanilla bolt-action rifle. -->
+      <texPath>Things/Item/Equipment/WeaponRanged/BoltActionRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+    </weaponClasses>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>3.5</Mass>
+      <!-- Vanilla bolt-action: 0.65 / 0.80 / 0.90 / 0.80, multiplied by 10. -->
+      <AccuracyTouch>6.5</AccuracyTouch>
+      <AccuracyShort>8.0</AccuracyShort>
+      <AccuracyMedium>9.0</AccuracyMedium>
+      <AccuracyLong>8.0</AccuracyLong>
+      <!-- 60 shots/minute: aim 0.5 s + cooldown 0.5 s = 1.0 s per shot. -->
+      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>416</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>SMST_Bullet_R2124Constitution</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>369</range>
+        <soundCast>Shot_BoltActionRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>SMST_Bullet_R2124Constitution</defName>
+    <label>R-2124 "Constitution" bullet</label>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>180</damageAmountBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+  </ThingDef>
+</Defs>
