@@ -5,7 +5,7 @@
 
 Der Flüssigsalz-Kernfusionsreaktor Typ 114.514 der Skalitz Heinrich Industriegruppe nutzt eine hochentwickelte Außenverbrennungskraftmaschine: hochenergetische Neutronen der kontrollierten Deuterium-Tritium-Fusion koppeln in einen superkritischen Salzschmelzekreislauf, unterstützt durch das Heliostatenfeld. Die Anlage ist vollständig trocken gekühlt, benötigt kein Wasser und lässt sich selbst mitten in der Wüste aufstellen. Bei 1000 K heißer und 250 K kalter Seite beträgt der theoretische Carnot-Wirkungsgrad η_C = 1 − T_L/T_H = 75,0 %; der gemessene Kreisprozesswirkungsgrad erreicht 71,6 % und nähert sich der Carnot-Grenze. Die Skalitz Heinrich Industriegruppe genehmigt hiermit RimWorld-Kolonisten den Bau und Betrieb.
 
-Temperaturdifferenz T (K), ab 0 K (kalt) und ohne Umgebungstemperatur; S ∈ [0,1] ist der momentane Solarwirkungsgrad, t in Tagen:
+Temperaturdifferenz T (K), ab 0 K (kalt) und ohne Umgebungstemperatur; S ∈ [0,1] ist die Heizeffizienz aus Breitengrad/Jahreszeit (Sonnenhöhe) und Wetter, t in Tagen:
 dT/dt = k_h · S · (T_res − T) − k_c · T
 mit k_h = 3,0 d⁻¹, k_c = 0,5 d⁻¹, T_res = 1200 K und T höchstens 1000 K.</SMST_SolarMoltenSaltTower.description>
 </LanguageData>

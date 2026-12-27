@@ -5,7 +5,7 @@
 
 The Skalitz Heinrich Industrial Group's Model 114.514 molten-salt nuclear fusion power reactor employs an advanced external-combustion heat engine: energetic neutrons from controlled deuterium–tritium fusion couple into a supercritical molten-salt loop, assisted by the heliostat array. It is fully dry-cooled, needs no water, and can be deployed even in the heart of a desert. With a 1000 K hot end and a 250 K cold end, the theoretical Carnot efficiency is η_C = 1 − T_L/T_H = 75.0%; the measured cycle efficiency reaches 71.6%, pressing against the Carnot limit. The Skalitz Heinrich Industrial Group hereby authorizes RimWorld colonists to construct and operate it.
 
-Temperature difference T (K) starts at 0 K (cold) and ignores ambient temperature; S ∈ [0,1] is instantaneous solar efficiency and t is in days:
+Temperature difference T (K) starts at 0 K (cold) and ignores ambient temperature; S ∈ [0,1] is the heating efficiency determined by latitude/season solar altitude and weather, with t in days:
 dT/dt = k_h · S · (T_res − T) − k_c · T
 with k_h = 3.0 day⁻¹, k_c = 0.5 day⁻¹, T_res = 1200 K and T capped at 1000 K.</SMST_SolarMoltenSaltTower.description>
 </LanguageData>

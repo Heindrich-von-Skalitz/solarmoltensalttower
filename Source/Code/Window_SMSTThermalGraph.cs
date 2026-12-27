@@ -71,7 +71,7 @@ namespace SMST
                 float lineX = graph.x + frac * graph.width;
                 Widgets.DrawLine(new Vector2(lineX, graph.y), new Vector2(lineX, graph.yMax), gridColor, 1f);
                 float tempLabel = frac * CompPowerPlantSolarTower.WorkingTemperatureKelvin;
-                string yLabel = (frac * 1000f).ToString("F0") + " kW / " + tempLabel.ToString("F0") + " K";
+                string yLabel = (frac * 163f).ToString("F0") + " kW / " + tempLabel.ToString("F0") + " K";
                 Widgets.Label(new Rect(0f, lineY - 9f, leftMargin - 6f, 18f), yLabel);
                 string xLabel = i == 0
                     ? "SMST_ThermalGraphTenDays".Translate()
@@ -92,7 +92,7 @@ namespace SMST
                 ThermalSample s = history[i];
                 if (s == null || s.tick < startTick) continue;
                 float x = graph.x + Mathf.Clamp01((s.tick - startTick) / (float)windowTicks) * graph.width;
-                float powerY = graph.yMax - Mathf.Clamp01(s.powerWatts / 1000000f) * graph.height;
+                float powerY = graph.yMax - Mathf.Clamp01(s.powerWatts / 163000f) * graph.height;
                 float tempY = graph.yMax - Mathf.Clamp01(s.temperatureKelvin / CompPowerPlantSolarTower.WorkingTemperatureKelvin) * graph.height;
                 Vector2 powerPoint = new Vector2(x, powerY);
                 Vector2 tempPoint = new Vector2(x, tempY);

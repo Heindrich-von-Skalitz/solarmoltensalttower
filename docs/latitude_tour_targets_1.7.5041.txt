@@ -1,0 +1,22 @@
+TILE_COUNT	119904	ORIGINAL_TILE	45378,0	ORIGINAL_LAT	29.567
+GRID_RANGE	min_lon=-87.644	max_lon=87.644	min_lat=-17.977	max_lat=89.691
+WORLDINFO_TYPE	RimWorld.Planet.WorldInfo
+WORLDINFO_FIELD	planetCoverage=0.3
+WORLDGEN_METHOD	System.Collections.Generic.List`1[Verse.GameSetupStepDef] get_GameSetupStepsInOrder()
+WORLDGEN_METHOD	RimWorld.Planet.World GenerateWorld(Single, System.String, RimWorld.Planet.OverallRainfall, RimWorld.Planet.OverallTemperature, RimWorld.Planet.OverallPopulation, RimWorld.Planet.LandmarkDensity, System.Collections.Generic.List`1[RimWorld.FactionDef], Single)
+WORLDGEN_METHOD	Void GeneratePlanetLayer(RimWorld.Planet.PlanetLayer, System.String, Int32)
+WORLDGEN_METHOD	Void GenerateWithoutWorldData(System.String)
+WORLDGEN_METHOD	Void GenerateFromScribe(System.String)
+WORLDGEN_METHOD	Int32 GetSeedPart(System.Collections.Generic.List`1[Verse.WorldGenStepDef], Int32)
+WORLDGEN_METHOD	Int32 GetSeedFromSeedString(System.String)
+TARGET	0	target_lat=0.0	tile=178,0	actual_lat=0.000
+TARGET	1	target_lat=10.0	tile=100884,0	actual_lat=9.999
+TARGET	2	target_lat=-10.0	tile=101376,0	actual_lat=-9.999
+TARGET	3	target_lat=20.0	tile=59681,0	actual_lat=20.000
+TARGET	4	target_lat=-20.0	tile=109029,0	actual_lat=-17.977
+TARGET	5	target_lat=40.0	tile=59824,0	actual_lat=40.000
+TARGET	6	target_lat=-40.0	tile=109029,0	actual_lat=-17.977
+TARGET	7	target_lat=60.0	tile=46282,0	actual_lat=59.999
+TARGET	8	target_lat=-60.0	tile=109029,0	actual_lat=-17.977
+TARGET	9	target_lat=90.0	tile=34440,0	actual_lat=89.691
+TARGET	10	target_lat=-90.0	tile=109029,0	actual_lat=-17.977

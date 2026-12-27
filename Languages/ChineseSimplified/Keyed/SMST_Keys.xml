@@ -4,7 +4,7 @@
   <SMST_ThermalGraphButton>热力学曲线</SMST_ThermalGraphButton>
   <SMST_ThermalGraphButtonDesc>查看最近 10 天的当前功率与机器温度曲线。</SMST_ThermalGraphButtonDesc>
   <SMST_ThermalGraphTitle>热力学储能</SMST_ThermalGraphTitle>
-  <SMST_ThermalGraphCurrent>当前功率：{0} kW　当前温差：{1} K　满功率温差：{2} K（超过 250 K 开始发电）</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphCurrent>当前功率：{0} kW　当前温差：{1} K　满功率温差：{2} K（超过 100 K 开始发电）</SMST_ThermalGraphCurrent>
   <SMST_ThermalGraphLegendPower>功率</SMST_ThermalGraphLegendPower>
   <SMST_ThermalGraphLegendTemperature>温差</SMST_ThermalGraphLegendTemperature>
   <SMST_ThermalGraphWindow>窗口：最近 10 天 · 每 1000 游戏刻记录一次</SMST_ThermalGraphWindow>
@@ -13,4 +13,6 @@
   <SMST_ThermalGraphNow>现在</SMST_ThermalGraphNow>
   <SMST_BackpackDetonate>引爆石焚器背包</SMST_BackpackDetonate>
   <SMST_BackpackDetonateDesc>立即在同一地点引爆 100 枚反粒子弹头。穿戴者死亡时也会自动引爆。</SMST_BackpackDetonateDesc>
+  <SMST_EfficiencyBreakdown>天气效率 ×{0} · 纬度季节效率 ×{1} · 总加热效率 {2}%</SMST_EfficiencyBreakdown>
+  <SMST_LatitudeValue>纬度：{0}°</SMST_LatitudeValue>
 </LanguageData>

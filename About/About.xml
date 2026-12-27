@@ -5,9 +5,12 @@
   <author>Heindrich von Skalitz</author>
   <description>【Fully AI-Made Disclosure】This mod was made entirely by AI (including design, code, text, textures, and preview images). If this concerns you, please do not download it.
 
-Molten Salt Fusion Dyson Power Reactor (Molten Salt Solar Power Plant) — Type 114.514 molten salt nuclear fusion power reactor designed by the Skalitz Heindrich Industrial Group. It uses an advanced external-combustion heat engine; neutron heat from controlled deuterium–tritium fusion is coupled into a supercritical molten-salt loop. The design is fully dry, requires no water, and can be deployed even in deserts. At a hot-end temperature of 1000 K and a cold-end temperature of 250 K, the theoretical Carnot efficiency is η_C = 1 − T_L/T_H = 75.0%, while the measured cycle thermal efficiency is 71.6%, approaching the Carnot cycle limit. The Group hereby authorizes RimWorld colonists to build and use this machine.
+Version 2.0 adds the effects of weather and removes the Tynan thermodynamics that let the plant draw heat from the ground, bringing its power output down to a physically sound level (70% thermoelectric conversion efficiency).
 
-• Peak output: 1,000,000 W (1 MW); temperature differential: 0–1000 K; starts generating power above 250 K and reaches full power at 1000 K
+Molten-Salt Fusion Dyson Power Stack (Molten-Salt Solar Power Plant) — the Skalitz Heinrich Industrial Group’s Model 114.514 molten-salt nuclear fusion power reactor, forged for Freedom, Peace, and Managed Democracy. It uses an advanced external-combustion heat engine to feed neutron heat from controlled deuterium–tritium fusion into a supercritical molten-salt loop. Its fully dry design requires no water and can be deployed even in deserts. It keeps the lights burning through the night on every freedom-loving planet and brings prosperity and tranquility to every democracy-loving citizen. The Group hereby authorizes RimWorld colonists to construct and operate this machine; let its radiance carry the warmth of Managed Democracy to every corner of the galaxy. For the great cause of Freedom! For Super Earth!
+
+• Peak output: 163,000 W (163 kW); temperature differential: 0–1000 K; starts generating power above 100 K and reaches full power at 1000 K
+• Heating efficiency: latitude/season solar-altitude factor (trig lookup) × weather factor (clear 1.0, rain 0.7, fog 0.5, snow 0.7, thunderstorm 0.9, blind fog 0.1, overcast 0.5, torrential rain 0.5, tox rain 0.5, sandstorm 0.3); night/eclipse = 0
 • Build cost: 2,500 Steel + 250 Components
 • Research: Solar Panels (SolarPanels)
 • New research: “Stoneburner Backpack”
@@ -22,9 +25,11 @@ Requires Harmony.
   
 【完全 AI 制作声明】本模组完全由 AI 制作（包括设计、代码、文本、贴图与预览图），介意勿下。
 
-熔盐核聚变戴森发电堆（熔盐太阳能电站）——斯卡里茨海因里希工业集团设计的 114.514 型熔盐核聚变发电堆。采用先进外燃热机，受控氘氚聚变的中子热耦合进超临界熔盐回路；全干式设计，无需水，沙漠也能部署。热端 1000 K、冷端 250 K 时理论卡诺效率 η_C = 1 − T_L/T_H = 75.0%，实测循环热效率 71.6%，逼近卡诺循环极限。集团特此授权环世界殖民者建造、使用本机。
+2.0版本新增了天气的影响，并且移除了能从地里汲取热量的泰南热力学，将功率下调到了符合物理的水平（热电转化效率70%）。
 
-• 峰值输出 1,000,000 W（1 MW）；温差 0–1000 K，超过 250 K 开始发电，1000 K 满功率
+熔盐核聚变戴森发电堆（熔盐太阳能电站）——斯卡里茨海因里希工业集团为自由、和平与管理式民主锻造的 114.514 型熔盐核聚变发电堆。它采用先进外燃热机，将受控氘氚聚变的中子热送入超临界熔盐回路；全干式设计，无需水，即使沙漠也能部署。它为每一颗向往自由的星球点亮不夜的灯火，为每一位热爱民主的公民送去繁荣与安宁。集团特此授权环世界殖民者建造、使用本机；请让它的光辉把管理式民主的温暖送往银河的每一个角落。自由你大业！为了超级地球！
+• 峰值输出 163,000 W（163 kW）；温差 0–1000 K，超过 100 K 开始发电，1000 K 满功率
+• 加热效率：纬度/季节太阳高度角系数（三角函数表）× 天气系数（晴 1.0、雨 0.7、雾 0.5、雪 0.7、雷暴 0.9、迷雾 0.1、阴 0.5、暴雨 0.5、毒雨 0.5、沙暴 0.3）；夜晚/日蚀 0
 • 建造成本：2500 钢铁 + 250 零部件
 • 研究：太阳能科技（SolarPanels）
 • 新增研究「石焚器背包」
@@ -40,5 +45,5 @@ Requires Harmony.
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <modVersion>1.9.1</modVersion>
+  <modVersion>2.0</modVersion>
 </ModMetaData>

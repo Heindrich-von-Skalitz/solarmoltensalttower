@@ -1,10 +1,10 @@
 RimWorld 1.7.5041 rev1065
 TICKS	30
 LANG	ChineseSimplified (简体中文)
-MODLIST	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,eruth.solarmoltensalttower,eruth.smstlivetest
+MODLIST	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,heindrichvonskalitz.solarmoltensalttower,eruth.smstlivetest
 PASS	Character Editor is active
 PASS	Harmony is active
-PASS	DBH package present in active mods	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,eruth.solarmoltensalttower,eruth.smstlivetest
+PASS	DBH package present in active mods	brrainz.harmony,ludeon.rimworld,ludeon.rimworld.royalty,ludeon.rimworld.ideology,ludeon.rimworld.biotech,ludeon.rimworld.anomaly,ludeon.rimworld.odyssey,void.charactereditor,dubwise.dubsbadhygiene,heindrichvonskalitz.solarmoltensalttower,eruth.smstlivetest
 PASS	research project exists: SolarPanels	太阳能板
 PASS	research completed at start: SolarPanels	太阳能板
 PASS	research project exists: DeepWells	深水井
@@ -12,7 +12,7 @@ PASS	research completed at start: DeepWells	深水井
 PASS	research project exists: LargeWaterPumps	工业规模化
 PASS	research completed at start: LargeWaterPumps	工业规模化
 PASS	exactly 10 free colonists on the map	started=3 now=10
-PASS	all 10 colonists have Construction 20 and the skill enabled	Youko=20,Pan=20,Bishop=20,Diver=20,Diedrich=20,Mal=20,Rae=20,Nordgren=20,Axel=20,Makoto=20
+PASS	all 10 colonists have Construction 20 and the skill enabled	Maskinnen=20,Cassandra=20,Buffy=20,Ernesto=20,Pacer=20,Lady=20,Taisia=20,Reedy=20,Sasha=20,Volger=20
 PASS	at least 5000 steel spawned	6170
 PASS	at least 500 components spawned	530
 PASS	at least 100 packaged survival meals spawned	157
@@ -32,15 +32,31 @@ PASS	cost remains Steel 2500 + Components 250
 PASS	no stone cost or material category	<null>
 PASS	all 64 thermal-state textures exist and load	found=64
 PASS	thermal state count is 64
-PASS	RK4 ODE parameters: k_h=3/day, k_c=0.5/day, T_res=1200 K, 4 substeps per tick
-PASS	RK4 binary lookup loads and returns expected deltas	0K,100%=0.05999825 500K,0%=-0.004166649
+PASS	analytic ODE parameters: k_h=3/day, k_c=0.5/day, T_res=1200 K, update every 100 ticks
+PASS	analytic solution advances every 100 ticks	0K,100%=5.982544 500K,0%=499.5835
+PASS	trig lookup table covers -180..180 at one-degree steps
 PASS	temperature difference spans 0..1000 K
-PASS	numpy lookup: 0 W at 250 K, then linearly to 1 MW at 1000 K	250=0 251=1333 1000=1000000
+PASS	tower comp derives from generic CompPowerPlant, not vanilla CompPowerPlantSolar
+PASS	v2 ReLU power lookup: 0 W through 100 K, 181 W at 101 K, 163 kW at 1000 K	100=0 101=181 1000=163000
+PASS	seasonal solar-altitude factors: 23.5N Jugust=1.0, Decembary=0.682; 23.5S Decembary=1.0
+PASS	weather factors and compound-weather minimum: foggy rain 0.5, rainy thunderstorm 0.7, sandstorm 0.3, blind fog 0.1
+PASS	solar weather factor Clear=1	1
+PASS	solar weather factor Fog=0.5	0.5
+PASS	solar weather factor Rain=0.7	0.7
+PASS	solar weather factor SnowGentle=0.7	0.7
+PASS	solar weather factor DryThunderstorm=0.9	0.9
+PASS	solar weather factor BlindFog=0.1	0.1
+PASS	solar weather factor Overcast=0.5	0.5
+PASS	solar weather factor TorrentialRain=0.5	0.5
+PASS	solar weather factor ToxRain=0.5	0.5
+PASS	solar weather factor Sandstorm=0.3	0.3
+PASS	solar analytic step values: S=1 0K -> +5.9825K per 100 ticks; S=0 500K -> -0.4165K per 100 ticks
+PASS	day x weather efficiency calculation runs from trig lookup	eff=0.8748463 seasonal=0.8748463 weather=1
 PASS	thermal history: sample every 1000 ticks, 10-day window
 PASS	no water or DBH component remains on tower def
 PASS	new research node exists	石焚器背包
 PASS	Stoneburner backpack research costs 1 point	baseCost=1
-PASS	new research follows NobleApparel
+PASS	installed research has no prerequisite
 PASS	new research is directly below NobleApparel	1,5.6
 PASS	new research localized label	石焚器背包
 PASS	Stoneburner backpack ThingDef exists	石焚器背包
@@ -51,5 +67,4 @@ PASS	backpack detonation comp registered
 PASS	backpack def has no ConfigErrors
 INFO	map=250x250
 INFO	game stays open for manual testing; this helper does not close it
-INFO	mechanoid edge raid scheduled 1200 ticks after setup (opening raid restored)
-SUMMARY pass=45 fail=0
+SUMMARY pass=61 fail=0

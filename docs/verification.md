@@ -1,4 +1,4 @@
-# 验证说明（v1.9.1）
+# 验证说明（v2.0）
 
 ## 隔离副本设置检查
 
@@ -55,3 +55,21 @@
 ## v1.9.1
 
 - 从 `About/Preview.png` 中删除“离线 RK4 预计算 · 运行时只查表，不实时解微分方程”一行，重绘预览。
+
+## v2.0
+
+- 以安装目录中手动修改后的版本为底本（包名 `heindrichvonskalitz.solarmoltensalttower`、作者 Heindrich von Skalitz、GitHub 链接、R-2124 与石焚器研究的手改数值均保留）。
+- 新增 `Source/Code/SolarClimate.cs`：以纬度、太阳赤纬和正午太阳高度角计算季节系数；与天气系数相乘后作为加热效率 S。天气包括复合天气取最低、夜晚 0、日蚀 0。
+- **三角函数查表**：`Source/Data/trig_table_deg_m180_p180.csv` 是 -180°…180°、每 1° 一项的 sin/cos 共 361 行；`TrigTable.cs` 为同样数据的运行时数组并插值查询，季节公式直接查表，不调用 Math.Sin/Cos。
+- **解析解**：`dT/dt = k_h·S·(T_res−T) − k_c·T` 使用闭式解 `A=k_hS+k_c`、`T_eq=k_hS·T_res/A`、`T(t+Δt)=T_eq+(T−T_eq)exp(−AΔt)`；每 **100 刻**计算一次 S 并更新温度。不使用 RK4/数值积分，也没有预计算效率表。
+- 峰值功率改为 163 kW：163,000 W 对应 1000 K，0 W 对应 100 K；NumPy 重建 1001 行 ReLU 截断线性功率表（≤100 K 0 W；101 K 181 W；1000 K 163000 W）。
+- 预览图、About/README、六语 Keyed 已同步 163 kW 与 100 K。
+
+### 2026-12-27 隔离测试（v2.0 太阳能专项）
+
+- 测试实例以 **开发者模式** 启动（`Prefs.xml` 的 `<devMode>True</devMode>`，游戏画面左上角可见 `Dev palette`）；未安排开局袭击，亦无 `raid_report.txt`。
+- 设置报告 **60 PASS / 0 FAIL**：[manual_test_setup_report_1.7.5041.txt](manual_test_setup_report_1.7.5041.txt)。
+- 专项检查通过：三角函数表 361 项、23.5°N Jugust/Decembary 季节值、10 种天气系数、复合天气取最低、解析解每 100 刻步长（S=1 时 0→5.9825 K；S=0 时 500→499.5835 K）、163 kW ReLU 功率表边界。
+- **取消原版太阳能继承后重新测试**：`CompPowerPlantSolarTower` 继承自通用 `CompPowerPlant`，不再继承/修改 `CompPowerPlantSolar`；设置检查新增断言 `tower comp derives from generic CompPowerPlant`，总计 **61 PASS / 0 FAIL**。
+- **逐纬度电站检查面板实拍（开发者模式、无袭击）**：把当前殖民地的地块实际移动到 0°、±10°、+20°、+40°、+60°、+89.691°，选中电站后截取左下角面板，显示 `当前功率/当前温差`、`天气效率 ×1.00 · 纬度季节效率 ×0.xx · 总加热效率 xx%` 与 `纬度：xx.x°`。世界默认 `planetCoverage=0.3`，只生成 −17.977°…+89.691°；−20°/−40°/−60°/−90° 这 4 个在南半球网格之外的点由仅存在于 `SMSTLiveTest` 的测试用 Harmony 纬度注入补测，其他 7 点为真实地块移动。完整 11 张截图在 `docs/screenshots/latitude_00…10_lat*.png`，逐行实际纬度/原始地块纬度/类型见 [latitude_inspection_report_1.7.5041.txt](latitude_inspection_report_1.7.5041.txt)。测试报告 **61 PASS / 0 FAIL**；没有生成袭击。
+- 本地化审计：六种语言 Keyed 均为 15 项，英语补齐 `SMST_BackpackDetonate` / `SMST_BackpackDetonateDesc`，六语塔简介的 `S` 均已描述为纬度/季节太阳高度角与天气共同决定的加热效率。
