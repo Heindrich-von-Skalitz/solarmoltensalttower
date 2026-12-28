@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0 — 2026-12-27
+
+- 以已安装并手动修改过的 `SolarMoltenSaltTower` 为唯一底本（保留 `heindrichvonskalitz.solarmoltensalttower` 包名/作者/开源链接，以及 R-2124 手改数值、石焚器研究无前置）。
+- **天气与季节作用于太阳能/加热效率**：`S = seasonal(year-day, latitude) × weatherMultiplier`；季节由太阳赤纬与正午太阳高度角计算（23.5° 轴倾角；Jugust 1 直射北回归线、Decembary 1 直射南回归线），每日系数在相邻两天间线性插值。夜晚=0，日蚀=0。
+- 天气系数：晴 1；雨 0.7；雾 0.5；雪 0.7；雷暴 0.9；迷雾 0.1；阴 0.5；暴雨 0.5；毒雨 0.5；沙暴 0.3；复合天气取最低（雾雨 0.5、雷雨 0.7）。
+- **三角函数表**：NumPy 预生成 `Source/Data/trig_table_deg_m180_p180.csv`（-180°…180°、每 1° 一项，sin/cos 361 行）；`TrigTable.cs` 是运行时查找数组，季节的太阳赤纬与高度角计算全部查表，不在 CPU 调 Math.Sin/Cos。
+- **解析解、每 100 刻更新**：`dT/dt = k_h·S·(T_res−T) − k_c·T` 的闭式解为 `A=k_hS+k_c`、`T_eq=k_hS·T_res/A`、`T(t+Δt)=T_eq+(T−T_eq)exp(−AΔt)`；每 100 刻重算一次 S 并推进温度。取消 RK4 数值积分、二进制表和殖民地效率预计算表。
+- **峰值功率 163 kW**：163,000 W 对应 1000 K；0 kW 对应 100 K；100 K 以下/等于 100 K 为 0 W，随后为截断线性（ReLU）`P = 163 kW × clamp((T−100)/(1000−100), 0, 1)`，由 NumPy 重建 `ThermalLookup.cs` 与 `Source/Data/thermal_power_table_0_1000K.csv`。
+- 更新 About/README/Keyed 与 Preview：1 MW→163 kW，250 K→100 K（保留卡诺设想的冷端 250 K 不变）。
+- 检查面板加入“天气效率 ×0.xx · 纬度季节效率 ×0.99 · 总加热效率 99%”；六语 Keyed 增加 `SMST_EfficiencyBreakdown`。隔离实例通过开发者模式（无袭击）实拍及天气逐一测试，报告写入 `docs/solar_test_report_1.7.5041.txt`。
+- **取消对原版太阳能的继承**：`CompPowerPlantSolarTower` 改为直接继承通用 `CompPowerPlant`，不依赖也不修改原版 `CompPowerPlantSolar`。重新用开发者模式隔离实例测试：**61 PASS / 0 FAIL**，纬度 46.705° 夏1日逐一天气与 11×8 纬度日期矩阵全部通过。
+- **本地化补齐**：英语 Keyed 增加缺失的 `SMST_BackpackDetonate`（Detonate stoneburner backpack）与 `SMST_BackpackDetonateDesc`；六种语言的塔简介把 `S` 更新为“纬度/季节太阳高度角与天气共同决定的加热效率”。六语 Keyed 均为 15 项、无缺键。
+
 ## 1.9.1 — 2026-12-27
 
 - 删除 `About/Preview.png` 中的“离线 RK4 预计算 · 运行时只查表，不实时解微分方程”一行；预览图不再写算法说明。

@@ -5,7 +5,7 @@
        Crafting 5, Gunsmithing, TableMachining).
        Accuracy = vanilla bolt-action x10; range = 36.9 x10 = 369;
        projectile damage = vanilla 18 x10 = 180.
-       Fire cycle: 0.5 s warm-up + 0.5 s cooldown = 1.0 s = 60 shots per minute. -->
+       Fire cycle: 0.15 s warm-up + 0.15 s cooldown = 1.0 s = 60 shots per minute. -->
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>SMST_R2124Constitution</defName>
     <label>R-2124 "Constitution"</label>
@@ -23,12 +23,12 @@
       <WorkToMake>12000</WorkToMake>
       <Mass>3.5</Mass>
       <!-- Vanilla bolt-action: 0.65 / 0.80 / 0.90 / 0.80, multiplied by 10. -->
-      <AccuracyTouch>6.5</AccuracyTouch>
-      <AccuracyShort>8.0</AccuracyShort>
-      <AccuracyMedium>9.0</AccuracyMedium>
-      <AccuracyLong>8.0</AccuracyLong>
-      <!-- 60 shots/minute: aim 0.5 s + cooldown 0.5 s = 1.0 s per shot. -->
-      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+      <AccuracyTouch>1.0</AccuracyTouch>
+      <AccuracyShort>1.0</AccuracyShort>
+      <AccuracyMedium>1.0</AccuracyMedium>
+      <AccuracyLong>1.0</AccuracyLong>
+      <!-- 60 shots/minute: aim 0.15 s + cooldown 0.15 s = 1.0 s per shot. -->
+      <RangedWeapon_Cooldown>0.05</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>60</Steel>
@@ -45,8 +45,8 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>SMST_Bullet_R2124Constitution</defaultProjectile>
-        <warmupTime>0.5</warmupTime>
-        <range>369</range>
+        <warmupTime>0.15</warmupTime>
+        <range>100</range>
         <soundCast>Shot_BoltActionRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
@@ -59,7 +59,7 @@
           <li>Blunt</li>
         </capacities>
         <power>9</power>
-        <cooldownTime>2</cooldownTime>
+        <cooldownTime>0.01</cooldownTime>
       </li>
       <li>
         <label>barrel</label>
@@ -68,7 +68,7 @@
           <li>Poke</li>
         </capacities>
         <power>9</power>
-        <cooldownTime>2</cooldownTime>
+        <cooldownTime>0.01</cooldownTime>
       </li>
     </tools>
   </ThingDef>
@@ -78,9 +78,10 @@
     <label>R-2124 "Constitution" bullet</label>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>180</damageAmountBase>
+      <damageAmountBase>25</damageAmountBase>
       <stoppingPower>1.5</stoppingPower>
-      <speed>70</speed>
+      <speed>700</speed>
+      <armorPenetrationBase>10</armorPenetrationBase>
     </projectile>
     <graphicData>
       <texPath>Things/Projectile/Bullet_big</texPath>

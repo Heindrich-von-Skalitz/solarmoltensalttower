@@ -25,23 +25,45 @@ namespace SMST
     /// Thermal efficiency is the fraction 0..1 of usable stored heat.
     /// Temperature is a 0..1000 K temperature difference (0 K = cold/empty,
     /// ignoring ambient temperature).  Output uses the generated 0..1000 K
-    /// lookup table: 0 W at and below 250 K, then linearly rising to 1 MW at
-    /// 1000 K.  Temperature evolves only through the offline RK4 binary lookup
-    /// generated from dT/dt = 3.0 S (1200 - T) - 0.5 T (days). A temperature curve
+    /// lookup table: 0 W at and below 100 K, then linearly rising (ReLU) to
+    /// 163,000 W at 1000 K.  Temperature evolves through the exact analytic
+    /// solution of dT/dt = 3.0 S (1200 - T) - 0.5 T (days), updated once per
+    /// 100 ticks with the current precomputed-trig solar/weather efficiency.
+    /// The piecewise-constant-S exact step is:
+    ///   A = k_h S + k_c; T_eq = k_h S T_res / A;
+    ///   T(t+dt) = T_eq + (T(t)-T_eq) exp(-A dt), dt = 100/60000 days.
+    /// A temperature curve
     /// (one sample per 1,000 game ticks, rolling 10-day window) is exposed in
     /// the inspection panel's thermal graph window.
     /// </summary>
-    public class CompPowerPlantSolarTower : CompPowerPlantSolar
+    // Deliberately derives from the generic CompPowerPlant, not the vanilla
+    // CompPowerPlantSolar: this building must not rely on or alter vanilla
+    // solar-panel behavior.  Its power output is entirely our thermal lookup.
+    public class CompPowerPlantSolarTower : CompPowerPlant
     {
         public const int ThermalStateCount = 64;
         public const float WorkingTemperatureKelvin = 1000f; // max-power molten-salt working temperature
         public const int SampleIntervalTicks = 1000;
         public const int HistoryWindowDays = 10;
+        public const int ThermalUpdateIntervalTicks = 100;
+        public const float KHeatPerDay = 3.0f;
+        public const float KLossPerDay = 0.5f;
+        public const float ReservoirTemperatureKelvin = 1200f;
+        private const float TicksPerDay = 60000f;
 
         private const int HistoryWindowTicks = HistoryWindowDays * 60000;
 
         private float thermalEfficiency;
+        private float climateEfficiency;
+        private float climateSeasonalEfficiency;
+        private float climateWeatherEfficiency;
+        private float climateLatitude;
         private List<ThermalSample> thermalHistory = new List<ThermalSample>();
+
+        public float ClimateEfficiency { get { return climateEfficiency; } }
+        public float ClimateSeasonalEfficiency { get { return climateSeasonalEfficiency; } }
+        public float ClimateWeatherEfficiency { get { return climateWeatherEfficiency; } }
+        public float ClimateLatitude { get { return climateLatitude; } }
 
         /// <summary>Usable stored thermal energy fraction (0..1).</summary>
         public float ThermalEfficiency
@@ -98,7 +120,8 @@ namespace SMST
 
         public override void CompTick()
         {
-            UpdateThermalEfficiency();
+            if (Find.TickManager.TicksGame % ThermalUpdateIntervalTicks == 0)
+                UpdateThermalEfficiency();
             base.CompTick();
             RecordSampleIfDue();
         }
@@ -107,13 +130,22 @@ namespace SMST
         {
             if (parent == null || parent.Map == null) return;
 
-            // Do not solve the ODE at runtime.  The offline RK4 table gives
-            // the temperature change for this integer K and solar percentage.
-            float sunGlow = Mathf.Clamp01(GenCelestial.CurCelestialSunGlow(parent.Map));
-            int temperatureIndex = Mathf.Clamp(Mathf.RoundToInt(TemperatureKelvin), 0, 1000);
-            int solarPercent = Mathf.Clamp(Mathf.RoundToInt(sunGlow * 100f), 0, 100);
-            float nextTemperature = Mathf.Clamp(TemperatureKelvin + ThermalRK4Table.DeltaKelvinPerTick(temperatureIndex, solarPercent), 0f, WorkingTemperatureKelvin);
+            // Efficiency is refreshed only once per 100 ticks.  It uses the
+            // precomputed sin/cos table, the active weather and the local day.
+            climateEfficiency = SolarClimate.GetEfficiency(parent.Map, out climateSeasonalEfficiency, out climateWeatherEfficiency);
+            climateLatitude = Find.WorldGrid.LongLatOf(parent.Map.Tile).y;
+            float nextTemperature = AdvanceTemperatureKelvin(TemperatureKelvin, climateEfficiency);
             thermalEfficiency = Mathf.Clamp01(nextTemperature / WorkingTemperatureKelvin);
+        }
+
+        /// <summary>Exact analytic solution advanced by dt = 100 ticks with constant S.</summary>
+        public static float AdvanceTemperatureKelvin(float currentKelvin, float heatingEfficiency)
+        {
+            float s = Mathf.Clamp01(heatingEfficiency);
+            float a = KHeatPerDay * s + KLossPerDay;
+            float equilibrium = KHeatPerDay * s * ReservoirTemperatureKelvin / a;
+            float dtDays = ThermalUpdateIntervalTicks / TicksPerDay;
+            return Mathf.Clamp(equilibrium + (currentKelvin - equilibrium) * Mathf.Exp(-a * dtDays), 0f, WorkingTemperatureKelvin);
         }
 
         private void RecordSampleIfDue()
@@ -148,6 +180,13 @@ namespace SMST
             string baseString = base.CompInspectStringExtra();
             if (!string.IsNullOrEmpty(baseString)) sb.AppendLine(baseString);
             sb.Append("SMST_PowerTemperature".Translate(CurrentPowerKilowatts.ToString("F1"), TemperatureKelvin.ToString("F0")));
+            sb.AppendLine();
+            sb.Append("SMST_EfficiencyBreakdown".Translate(
+                climateWeatherEfficiency.ToString("F2"),
+                climateSeasonalEfficiency.ToString("F2"),
+                (climateEfficiency * 100f).ToString("F0")));
+            sb.AppendLine();
+            sb.Append("SMST_LatitudeValue".Translate(climateLatitude.ToString("F1")));
             return sb.ToString();
         }
 

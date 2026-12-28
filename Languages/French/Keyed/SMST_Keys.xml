@@ -4,7 +4,7 @@
   <SMST_ThermalGraphButton>Courbe thermique</SMST_ThermalGraphButton>
   <SMST_ThermalGraphButtonDesc>Afficher la puissance et la température de la machine sur les 10 derniers jours.</SMST_ThermalGraphButtonDesc>
   <SMST_ThermalGraphTitle>Stock thermique</SMST_ThermalGraphTitle>
-  <SMST_ThermalGraphCurrent>Puissance actuelle : {0} kW   Écart de température actuel : {1} K   Écart à pleine puissance : {2} K (production au-dessus de 250 K)</SMST_ThermalGraphCurrent>
+  <SMST_ThermalGraphCurrent>Puissance actuelle : {0} kW   Écart de température actuel : {1} K   Écart à pleine puissance : {2} K (production au-dessus de 100 K)</SMST_ThermalGraphCurrent>
   <SMST_ThermalGraphLegendPower>Puissance</SMST_ThermalGraphLegendPower>
   <SMST_ThermalGraphLegendTemperature>Écart de température</SMST_ThermalGraphLegendTemperature>
   <SMST_ThermalGraphWindow>Fenêtre : 10 derniers jours · un échantillon par 1 000 ticks de jeu</SMST_ThermalGraphWindow>
@@ -13,4 +13,6 @@
   <SMST_ThermalGraphNow>Maintenant</SMST_ThermalGraphNow>
   <SMST_BackpackDetonate>Déclencher le sac à dos calcinateur</SMST_BackpackDetonate>
   <SMST_BackpackDetonateDesc>Fait détoner immédiatement 100 ogives antimatière au même point. Se déclenche aussi automatiquement à la mort du porteur.</SMST_BackpackDetonateDesc>
+  <SMST_EfficiencyBreakdown>Efficacité météo ×{0} · Efficacité latitude/saison ×{1} · Efficacité thermique totale {2}%</SMST_EfficiencyBreakdown>
+  <SMST_LatitudeValue>Latitude : {0}°</SMST_LatitudeValue>
 </LanguageData>

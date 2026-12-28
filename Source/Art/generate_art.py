@@ -1245,15 +1245,15 @@ def make_preview(final: Image.Image) -> None:
     d.line((94, 260, 440, 260), fill=(228, 189, 103, 180), width=2)
 
     # Peak power.
-    d.text((92, 296), "1", font=f_num, fill=(249, 213, 131, 255))
-    d.text((140, 314), "MW", font=get_font(["bahnschrift.ttf", "segoeuib.ttf"], 38), fill=(249, 213, 131, 255))
+    d.text((92, 296), "163", font=f_num, fill=(249, 213, 131, 255))
+    d.text((208, 314), "kW", font=get_font(["bahnschrift.ttf", "segoeuib.ttf"], 38), fill=(249, 213, 131, 255))
     d.text((94, 376), "满功率输出", font=f_stat_l, fill=(210, 224, 220, 255))
 
     # Current temperature-difference range.
     d.text((92, 424), "0–1000 K", font=f_range, fill=(168, 218, 231, 255))
     d.text((94, 490), "熔盐温差 · 0 K 冷态 → 1000 K 满功率", font=f_stat_l, fill=(210, 224, 220, 255))
 
-    # Temperature -> power curve panel (250 K = 0 W; 1000 K = 1 MW).
+    # Temperature -> power curve panel (100 K = 0 W; 1000 K = 163 kW).
     chart = (90, 544, 478, 724)
     cs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cd = ImageDraw.Draw(cs)
@@ -1265,25 +1265,24 @@ def make_preview(final: Image.Image) -> None:
     for frac in (0.25, 0.5, 0.75):
         gy = int(round(y0 + (y1 - y0) * frac))
         cd.line((x0, gy, x1, gy), fill=(142, 171, 179, 32), width=1)
-    x250 = int(round(x0 + (x1 - x0) * 0.25))
-    pts = [(x0, y0), (x250, y0), (x1, y1), (x1, y0)]
+    x100 = int(round(x0 + (x1 - x0) * 0.10))
+    pts = [(x0, y0), (x100, y0), (x1, y1), (x1, y0)]
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(overlay).polygon(pts, fill=(74, 174, 207, 38))
     bg.alpha_composite(cs)
     bg.alpha_composite(overlay)
     d = ImageDraw.Draw(bg)
-    d.line([(x250, y0), (x1, y1)], fill=(116, 209, 232, 245), width=4)
-    d.line([(x0, y0), (x250, y0)], fill=(116, 209, 232, 245), width=4)
+    d.line([(x100, y0), (x1, y1)], fill=(116, 209, 232, 245), width=4)
+    d.line([(x0, y0), (x100, y0)], fill=(116, 209, 232, 245), width=4)
     d.ellipse((x1 - 5, y1 - 5, x1 + 5, y1 + 5), fill=(250, 218, 143, 255))
     d.text((104, 556), "温差 → 功率", font=f_body, fill=(236, 243, 227, 255))
-    d.text((348, 558), "250 K 起发电", font=f_tiny, fill=(156, 208, 220, 255))
-    d.text((x0, 684), "0 K", font=get_font(["bahnschrift.ttf", "segoeui.ttf"], 13), fill=(147, 177, 186, 255))
-    d.text((x250 - 21, 684), "250 K", font=get_font(["bahnschrift.ttf", "segoeui.ttf"], 13), fill=(156, 208, 220, 255))
+    d.text((348, 558), "100 K 起发电", font=f_tiny, fill=(156, 208, 220, 255))
+    d.text((x100 - 21, 684), "100 K", font=get_font(["bahnschrift.ttf", "segoeui.ttf"], 13), fill=(156, 208, 220, 255))
     d.text((x1 - 46, 684), "1000 K", font=get_font(["bahnschrift.ttf", "segoeui.ttf"], 13), fill=(249, 213, 131, 255))
-    d.text((412, y1 - 12), "1 MW", font=get_font(["bahnschrift.ttf", "segoeuib.ttf"], 13), fill=(249, 213, 131, 255))
+    d.text((392, y1 - 12), "163 kW", font=get_font(["bahnschrift.ttf", "segoeuib.ttf"], 13), fill=(249, 213, 131, 255))
 
     # New feature lines (only current mechanics).
-    d.text((94, 745), "250 K 起发电  ·  1000 K 满功率  ·  0–250 K 输出 0 W", font=f_body, fill=(228, 236, 222, 255))
+    d.text((94, 745), "100 K 起发电  ·  1000 K 满功率  ·  0–100 K 输出 0 W", font=f_body, fill=(228, 236, 222, 255))
     d.text((94, 780), "核聚变驱动  ·  先进外燃热机", font=f_body, fill=(228, 189, 103, 255))
     d.text((94, 815), "全干式，无需用水，沙漠可部署", font=f_body, fill=(210, 224, 220, 255))
     # Company/model signature and a compact new footer rule.
